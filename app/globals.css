@@ -1,26 +1,42 @@
+/* Tailwind v4: import the framework */
 @import "tailwindcss";
 
+/* Optional theme variables (v4 style) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;  /* dark by default since your site is dark */
+  --foreground: #ededed;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #171717;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Base element styles */
+@layer base {
+  html, body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+      "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reusable component classes (uses @apply) */
+@layer components {
+  .btn-primary {
+    @apply bg-white text-black px-6 py-3 rounded-full font-medium hover:opacity-90 transition;
+  }
+  .btn-outline {
+    @apply border border-white/40 px-6 py-3 rounded-full font-medium text-white hover:bg-white/10 transition;
+  }
+}
+
+/* (Optional) utilities you want to define yourself in CSS */
+@layer utilities {
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 }
